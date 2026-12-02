@@ -25,6 +25,13 @@ public interface ForwardIterator<Data> extends Iterator<Data> {
     }
   }
 
+  default void Next(long steps) {
+    if(steps < 0) return;
+    for(long i=0; i < steps && IsValid(); i++) {
+      DataNNext();
+    }
+  }
+
   // DataNNext
   Data DataNNext();
 

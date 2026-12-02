@@ -15,15 +15,15 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   // protected long start = 0L;
   protected long start = 0L;
   // CircularVectorBase()
-  public CircularVectorBase() {
+  protected CircularVectorBase() {
     super();
   }
   // CircularVectorBase(Natural inisize)
-  public CircularVectorBase(Natural inisize) {
+  protected CircularVectorBase(Natural inisize) {
     super(inisize);
   }
   // CircularVectorBase(TraversableContainer<?, Data> con)
-  public CircularVectorBase(TraversableContainer<?, Data> con) {
+  protected CircularVectorBase(TraversableContainer<?, Data> con) {
     super(con);
   }
 
@@ -83,8 +83,41 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* ************************************************************************ */
 
   // ShiftLeft
-  @Override
-  public void ShiftLeft(Natural n) {
+@Override
+public void ShiftLeft(Natural pos, Natural num) {
+  if (pos == null || num == null) return;
+  long size = Size().ToLong();
+  long p = pos.ToLong();
+  long n = num.ToLong();
+  if (p >= size || n == 0) return;
+
+  long len = arr.length;
+  for (long i = Math.max(p, n); i < size; i++) {          // l'elemento i va in i - n (se >= 0)
+    arr[(int) ((start + i - n) % len)] = arr[(int) ((start + i) % len)];
+  }
+  for (long i = Math.max(p, size - n); i < size; i++) {   // slot rimasti liberi
+    arr[(int) ((start + i) % len)] = null;
+  }
+}
   // ShiftRight
+  @Override 
+  public void ShiftRight(Natural pos, Natural num) {
+    if(pos == null || num == null) return;
+    long size = Size().ToLong();
+    long p = pos.ToLong();
+    long n = num.ToLong();
+    if(p >= size || n == 0) return;
+
+    long len = arr.length;
+    long m = Math.min(n, size - p);
+
+    for(long i = size - 1 - m; i >= p; i--) {
+      arr[(int) ((start + i + m) % len)] = arr[(int) ((start + i) % len)];
+    }
+
+    for(long i = 0; i < m; i++) {
+      arr[(int) ((start + p + i) % len)] = null;
+    }
+  }
 
 }

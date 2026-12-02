@@ -74,7 +74,7 @@ abstract public class VectorBase<T extends VectorBase<T, Data>, Data> implements
   // VectorFIterator
   protected class VectorFIterator implements MutableForwardIterator<Data> {
     protected long cur = 0;
-    @Override public boolean IsValid() { return cur < Capacity().ToLong(); }
+    @Override public boolean IsValid() { return cur < Size().ToLong(); }
     @Override public void Reset() { cur = 0; }
     @Override public Data GetCurrent() { return GetAt(Natural.Of(cur)); }
     @Override public void SetCurrent(Data dat) { SetAt(dat, Natural.Of(cur)); }

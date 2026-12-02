@@ -22,20 +22,20 @@ public interface Stack<T extends Stack<T, Data>, Data> extends ClearableContaine
     return data;
   }
   // SwapTop
-  default void SwapTop(Data data)
+  default void SwapTop(Data dat)
   {
     Pop();
-    Push(data);
+    Push(dat);
   }
   // TopNSwap
-  default Data TopNSwap(Data data)
+  default Data TopNSwap(Data dat)
   {
     Data top = Top();
-    SwapTop(data);
+    SwapTop(dat);
     return top;
   }
   // Push
-  void Push(Data data);
+  void Push(Data dat);
 
   /* ************************************************************************ */
   /* Override specific member functions from ClearableContainer               */
@@ -54,9 +54,9 @@ public interface Stack<T extends Stack<T, Data>, Data> extends ClearableContaine
 
   // Insert
   @Override
-  default boolean Insert(Data data){
-    if(data == null) return false;
-    Push(data);
+  default boolean Insert(Data dat){
+    if(dat == null) return false;
+    Push(dat);
     return true;
   }
 

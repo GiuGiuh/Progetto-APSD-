@@ -24,6 +24,13 @@ public interface BackwardIterator<Data> extends Iterator<Data> {
       DataNPrev();
     }
   }
+
+  default void Prev(long steps) {
+    if(steps < 0) return;
+    for(long i=0; i < steps && IsValid(); i++) {
+      DataNPrev();
+    }
+  }
   // DataNPrev
   Data DataNPrev();
 

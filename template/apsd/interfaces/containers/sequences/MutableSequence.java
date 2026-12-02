@@ -15,29 +15,19 @@ public interface MutableSequence<T extends MutableSequence<T, Data>, Data> exten
 
   // SetAt
   default void SetAt(Data newdat, Natural pos) {
-    if(pos == null || newdat == null) return;
-    if(!IsInBound(pos)) return;
+    ExcIfOutOfBound(pos);
     MutableForwardIterator<Data> iterator = FIterator();
-    Natural currentpos = Natural.ZERO;
-    while(iterator.IsValid() && currentpos.compareTo(pos) < 0){
-      currentpos = currentpos.Increment();
-      iterator.Next();
-    }
-    if(iterator.IsValid()){
+    iterator.Next(pos);
+    if (iterator.IsValid()) {
       iterator.SetCurrent(newdat);
     }
   }
   // GetNSetAt
   default Data GetNSetAt(Data newdat, Natural pos) {
-    if(pos == null || newdat == null) return null;
-    if(!IsInBound(pos)) return null;
+    ExcIfOutOfBound(pos);
     MutableForwardIterator<Data> iterator = FIterator();
-    Natural currentpos = Natural.ZERO;
-    while(iterator.IsValid() && currentpos.compareTo(pos) < 0){
-      currentpos = currentpos.Increment();
-      iterator.Next();
-    }
-    if(iterator.IsValid()){
+    iterator.Next(pos);
+    if (iterator.IsValid()) {
       Data oldData = iterator.GetCurrent();
       iterator.SetCurrent(newdat);
       return oldData;
@@ -54,10 +44,12 @@ public interface MutableSequence<T extends MutableSequence<T, Data>, Data> exten
   }
   // SetLast
   default void SetLast(Data newdat) {
+    if (IsEmpty()) throw new IndexOutOfBoundsException("Sequence is empty.");
     SetAt(newdat, Natural.Of(Size()).Decrement());
   }
   // GetNSetLast
   default Data GetNSetLast(Data newdat) {
+    if (IsEmpty()) throw new IndexOutOfBoundsException("Sequence is empty.");
     return GetNSetAt(newdat, Natural.Of(Size()).Decrement());
   }
   // Swap

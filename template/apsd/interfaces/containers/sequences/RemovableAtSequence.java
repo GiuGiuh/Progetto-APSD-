@@ -14,6 +14,7 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
 
   // RemoveAt
   default void RemoveAt(Natural pos) {
+    ExcIfOutOfBound(pos);
     AtNRemove(pos);
   }
   // AtNRemove
@@ -29,10 +30,12 @@ public interface RemovableAtSequence<T extends RemovableAtSequence<T, Data>, Dat
   }
   // RemoveLast
   default void RemoveLast() {
+    if (IsEmpty()) throw new IndexOutOfBoundsException("Sequence is empty.");
     RemoveAt(Size().Decrement());
   }
   // LastNRemove
   default Data LastNRemove() {
+    if (IsEmpty()) throw new IndexOutOfBoundsException("Sequence is empty.");
     return AtNRemove((Size()).Decrement());
   }
 

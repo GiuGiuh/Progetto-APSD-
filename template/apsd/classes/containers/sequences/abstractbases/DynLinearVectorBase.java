@@ -17,15 +17,15 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
   // protected long size = 0L;
   protected long size = 0L;
   // DynLinearVectorBase()
-  public DynLinearVectorBase() {
+  protected DynLinearVectorBase() {
     super();
   }
   // DynLinearVectorBase(Natural inicapacity)
-  public DynLinearVectorBase(Natural inicapacity) {
+  protected DynLinearVectorBase(Natural inicapacity) {
     super(inicapacity);
   }
   // DynLinearVectorBase(TraversableContainer<?, Data> con)
-  public DynLinearVectorBase(TraversableContainer<?, Data> con) {
+  protected DynLinearVectorBase(TraversableContainer<?, Data> con) {
     super(con);
   }
 
@@ -34,6 +34,11 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
   /* ************************************************************************ */
 
   // ArrayAlloc
+  @Override 
+  protected void ArrayAlloc(Natural newCap) {
+    super.ArrayAlloc(newCap);
+    if (size > arr.length) size = arr.length;
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
@@ -59,14 +64,40 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
   /* ************************************************************************ */
   /* Override specific member functions from ReallocableContainer             */
   /* ************************************************************************ */
-
+  
   // Realloc
+  @Override
+  public void Realloc(Natural newCap){
+    super.Realloc(newCap);
+    size = Math.min(size, newCap.ToLong());
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from ResizableContainer               */
   /* ************************************************************************ */
 
   // Expand
+  @Override 
+  public void Expand(Natural num) {
+    if (num == null) return;
+    long newSize = size + num.ToLong();
+    if(newSize > Capacity().ToLong()) {
+      Grow(num);
+    }
+    size = newSize;
+  }
   // Reduce
-
+  @Override
+  public void Reduce(Natural num) {
+    if (num == null) return;
+    long n = Math.min(num.ToLong(), size);
+    long newSize = size - n;
+    for(long i = newSize; i < size; i++) {
+      arr[(int) i] = null;
+    }
+    size = newSize;
+    if(Capacity().ToLong() > size * THRESHOLD_FACTOR) {
+      Shrink();
+    }
+  }
 }
